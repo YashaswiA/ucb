@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}
+Results
+{% endblock %}
+
+{% block content %}
+
+<h1>UCB Results</h1>
+
+<h3>Best Ad: {{ best_ad }}</h3>
+
+<h3>Total Reward: {{ total_reward }}</h3>
+
+<table>
+    <tr>
+        <th>Ad Number</th>
+        <th>Selections</th>
+    </tr>
+
+    {% for i in range(selection_counts|length) %}
+    <tr>
+        <td>{{ i }}</td>
+        <td>{{ selection_counts[i] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<center>
+    <a href="/">
+        <button>Run Again</button>
+    </a>
+</center>
+
+{% endblock %}

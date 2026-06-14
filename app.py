@@ -146,3 +146,16 @@ def download():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=os.environ.get("FLASK_DEBUG") == "1")
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+
+@app.route('/run', methods=['POST'])
+def run():
+    return render_template(
+        'results.html',
+        best_ad=best_ad,
+        total_reward=total_reward,
+        selection_counts=selection_counts
+    )
