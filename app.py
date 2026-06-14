@@ -150,12 +150,16 @@ if __name__ == "__main__":
 def home():
     return render_template('index.html')
 
+@app.route("/", methods=["GET", "POST"])
+def home():
 
-@app.route('/run', methods=['POST'])
-def run():
-    return render_template(
-        'results.html',
-        best_ad=best_ad,
-        total_reward=total_reward,
-        selection_counts=selection_counts
-    )
+    if request.method == "POST":
+        # Run UCB code here
+        return render_template(
+            "results.html",
+            best_ad=best_ad,
+            total_reward=total_reward,
+            selection_counts=selection_counts
+        )
+
+    return render_template("index.html")
