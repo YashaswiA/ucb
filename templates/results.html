@@ -1,37 +1,94 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UCB Results</title>
 
-{% block title %}
-Results
-{% endblock %}
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            padding:30px;
+            text-align:center;
+        }
 
-{% block content %}
+        .container{
+            background:white;
+            max-width:1000px;
+            margin:auto;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
 
-<h1>UCB Results</h1>
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
 
-<h3>Best Ad: {{ best_ad }}</h3>
+        table,th,td{
+            border:1px solid #ddd;
+        }
 
-<h3>Total Reward: {{ total_reward }}</h3>
+        th,td{
+            padding:10px;
+        }
 
-<table>
-    <tr>
-        <th>Ad Number</th>
-        <th>Selections</th>
-    </tr>
+        th{
+            background:#007bff;
+            color:white;
+        }
+    </style>
+</head>
 
-    {% for i in range(selection_counts|length) %}
-    <tr>
-        <td>{{ i }}</td>
-        <td>{{ selection_counts[i] }}</td>
-    </tr>
-    {% endfor %}
-</table>
+<body>
 
-<br>
+<div class="container">
 
-<center>
+    <h1>UCB Analysis Result</h1>
+
+    <p><strong>Dataset:</strong> {{ filename }}</p>
+
+    <p><strong>Total Reward:</strong> {{ summary.total_reward }}</p>
+
+    <p><strong>Total Rounds:</strong> {{ summary.rounds }}</p>
+
+    <p><strong>Number of Ads:</strong> {{ summary.ads }}</p>
+
+    <h2>Best Performing Ad</h2>
+
+    <p>
+        {{ summary.best.ad }}
+        (Selected {{ summary.best.selections }} times)
+    </p>
+
+    <table>
+
+        <tr>
+            <th>Ad</th>
+            <th>Selections</th>
+            <th>Rewards</th>
+            <th>CTR</th>
+        </tr>
+
+        {% for item in summary.results %}
+        <tr>
+            <td>{{ item.ad }}</td>
+            <td>{{ item.selections }}</td>
+            <td>{{ item.rewards }}</td>
+            <td>{{ "%.4f"|format(item.ctr) }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+
     <a href="/">
         <button>Run Again</button>
     </a>
-</center>
 
-{% endblock %}
+</div>
+
+</body>
+</html>

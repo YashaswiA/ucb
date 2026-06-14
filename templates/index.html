@@ -1,101 +1,82 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Upper Confidence Bound</title>
+    <title>Upper Confidence Bound (UCB)</title>
     <meta charset="UTF-8">
+
     <style>
-        body {
+        body{
             font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            text-align: center;
-            padding: 40px;
+            background:#f4f4f4;
+            text-align:center;
+            padding:40px;
         }
 
-        .container {
-            background: white;
-            max-width: 700px;
-            margin: auto;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        .container{
+            background:white;
+            max-width:700px;
+            margin:auto;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
         }
 
-        h1 {
-            color: #333;
+        h1{
+            color:#333;
         }
 
-        .result {
-            font-size: 22px;
-            margin-top: 20px;
-            color: #007bff;
-            font-weight: bold;
+        input[type=file]{
+            margin:20px;
         }
 
-        table {
-            width: 100%;
-            margin-top: 25px;
-            border-collapse: collapse;
+        button{
+            background:#007bff;
+            color:white;
+            padding:12px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
         }
 
-        table, th, td {
-            border: 1px solid #ccc;
+        button:hover{
+            background:#0056b3;
         }
 
-        th, td {
-            padding: 10px;
-        }
-
-        th {
-            background-color: #007bff;
-            color: white;
-        }
-
-        button {
-            background-color: #007bff;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        button:hover {
-            background-color: #0056b3;
+        .error{
+            color:red;
+            margin-top:15px;
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
+
     <h1>Upper Confidence Bound (UCB)</h1>
 
-    <form method="POST">
-        <button type="submit">Run UCB Algorithm</button>
+    <p>
+        Upload a CSV dataset or click Run to use the default dataset.
+    </p>
+
+    <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="dataset">
+
+        <br><br>
+
+        <button type="submit">
+            Run UCB Algorithm
+        </button>
+
     </form>
 
-    {% if best_ad is not none %}
-        <div class="result">
-            Best Ad Selected: {{ best_ad }}
+    {% if error %}
+        <div class="error">
+            {{ error }}
         </div>
-
-        <div class="result">
-            Total Reward: {{ total_reward }}
-        </div>
-
-        <table>
-            <tr>
-                <th>Ad Number</th>
-                <th>Times Selected</th>
-            </tr>
-
-            {% for i in range(selection_counts|length) %}
-            <tr>
-                <td>{{ i }}</td>
-                <td>{{ selection_counts[i] }}</td>
-            </tr>
-            {% endfor %}
-        </table>
     {% endif %}
+
 </div>
 
 </body>
